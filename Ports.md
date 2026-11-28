@@ -1,5 +1,22 @@
 # Xilinx EDA 创新实验教学系统引脚分配表
 
+## 原理图
+
+可参考 `images/schematic` 下的原理图以了解数码管顺序等问题，其包含：
+
+```text
+1 - Power_Clock_Reset.png
+2 - CONNECTOR.png
+3 - Xilinx USB JTAG.png
+4 - 16路LED及16路开关模块.png
+5 - 8位7段数码管显示及4x5扫描键盘模块.png
+6 - 16X16 LED点阵显示模块.png
+7 - 功能按键及1602LCD显示模块.png
+8 - UART-RTC-TF-WS2812B-蜂鸣器模块.png
+9 - 直流电机测速及步进电机控制模块.png
+10 - VGA Interface.png
+```
+
 ## 开关（SW，LVCMOS33）
 | 信号 | 引脚 | 信号 | 引脚 | 信号 | 引脚 | 信号 | 引脚 |
 |---|---|---|---|---|---|---|---|
