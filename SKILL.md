@@ -30,7 +30,7 @@ description: 北京工业大学《数字逻辑实验》辅助：Vivado 工程 / 
 5. 恪守“用户优先”原则。你应当辅助用户完成任务。在未经用户同意、或用户原始代码没有错误的情况下，禁止擅自修改用户已经完成的原始代码。
 6. 在用户的题目要求中包含“模块”、“用基本单元实现”...等关键词时，主动采用模块化设计实现题目。具体方案参考 Pitfalls.md
 
-流程如下：
+任务完成流程如下：
 
 - 创建项目时选择 RTL Project，底下两项打勾，然后 Part = xc7a35tfgg484-2，以“数据选择器的设计”为例：
 
@@ -136,7 +136,32 @@ description: 北京工业大学《数字逻辑实验》辅助：Vivado 工程 / 
 
 - 右键 Design Sources 中的代码文件，确保已经 Set to top（若右键弹出的列表里这一项是灰色的，则说明已经设置成功），然后点左侧 Run simulation。  
   开始模拟后，若波形控台显示的是几个数字，而不是 Z 和 X 则说明成功仿真。  
-  可以通过波形控制台的第五个选项 Fit zoom 把波形缩放到正确的大小。
+  可以通过波形控制台的第五个选项 Fit zoom 把波形缩放到正确的大小。  
+  若仿真因时间较长被截断，可使用 Tcl Console `run -all` 命令以全部仿真。
+
+- 当用户要求你这样做时，你可以帮助用户创建并完成所需的 Verilog 程序文件、仿真程序文件、引脚分配文件，然后帮助用户编写 Tcl Console 命令，以一键添加这些新加入的文件，一个很好的例子是：
+
+  ```tcl
+  set proj_dir D:/DigitalLogicExperiment/exp5-task2
+  set src_dir $proj_dir/exp5-task2.srcs
+
+  add_files -fileset sources_1 -norecurse [list \
+      $src_dir/sources_1/new/divisor.v \
+      $src_dir/sources_1/new/seqgenerator.v \
+      $src_dir/sources_1/new/seqdetect.v \
+      $src_dir/sources_1/new/seq_top.v]
+
+  add_files -fileset sim_1 -norecurse [list \
+      $src_dir/sim_1/new/seq_top_tb.v]
+
+  add_files -fileset constrs_1 -norecurse [list \
+      $src_dir/constrs_1/new/seq_top.xdc]
+
+  set_property top seq_top [get_filesets sources_1]
+  set_property top seq_top_tb [get_filesets sim_1]
+  update_compile_order -fileset sources_1
+  update_compile_order -fileset sim_1
+  ```
 
 ## 实验中——完成引脚分配、并在实验平台上验证
 
